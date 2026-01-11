@@ -1,10 +1,8 @@
 package org.codeberg.oqaisa.service;
 
 import org.codeberg.oqaisa.api.ServiceInfo;
+import org.codeberg.oqaisa.network.MDnsSender;
 
-import java.net.Inet4Address;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -15,19 +13,21 @@ public class ServiceAnnouncer {
     private Timer announceTimer;
     private ServiceInfo thisService;
 
+
     public ServiceAnnouncer(ServiceInfo info,long announceDelay){
         thisService = info;
         this.announceDelay = announceDelay;
     }
 
 
-    public void startAnnouncing(String serviceName,String serviceType,int port){
+    public void startAnnouncing(){
+        MDnsSender sender = new MDnsSender();
         if (!isAnnouncing) {
             isAnnouncing = true;
             TimerTask announceServiceTask = new TimerTask() {
                 @Override
                 public void run() {
-                 // Sende Announce Msg
+                 sender.sendAnnouncement(thisService);
                 }
             };
             announceTimer = new Timer("announceTimer");

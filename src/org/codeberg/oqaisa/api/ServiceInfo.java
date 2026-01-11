@@ -31,7 +31,6 @@ public class ServiceInfo {
     public int getPort(){
         return port;
     }
-
     public String getIpv4Address(){
         return ipv4Address;
     }
