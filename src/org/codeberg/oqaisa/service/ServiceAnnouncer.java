@@ -1,13 +1,12 @@
-package io.codeberg.oqaisa.service;
+package org.codeberg.oqaisa.service;
 
-import io.codeberg.oqaisa.api.ServiceInfo;
+import org.codeberg.oqaisa.api.ServiceInfo;
 
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.Timer;
 import java.util.TimerTask;
-import java.util.logging.Logger;
 
 
 public class ServiceAnnouncer {

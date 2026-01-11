@@ -1,4 +1,4 @@
-package io.codeberg.oqaisa.api;
+package org.codeberg.oqaisa.api;
 
 public class ServiceInfo {
 

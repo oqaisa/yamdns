@@ -1,6 +1,6 @@
-    package io.codeberg.oqaisa.service;
+    package org.codeberg.oqaisa.service;
 
-    import io.codeberg.oqaisa.api.ServiceInfo;
+    import org.codeberg.oqaisa.api.ServiceInfo;
 
     import java.util.Timer;
     import java.util.TimerTask;

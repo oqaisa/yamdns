@@ -1,7 +1,7 @@
-package io.codeberg.oqaisa.service;
+package org.codeberg.oqaisa.service;
 
-import io.codeberg.oqaisa.api.ServiceInfo;
-import io.codeberg.oqaisa.api.ServiceListener;
+import org.codeberg.oqaisa.api.ServiceInfo;
+import org.codeberg.oqaisa.api.ServiceListener;
 
 import java.util.HashSet;
 
