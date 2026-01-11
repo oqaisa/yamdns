@@ -10,10 +10,18 @@
         private boolean isDiscovering = false;
         private Timer scanNetworkTimer;
         private final long scanDelay;
+        private String serviceType = null;
+
+        public ServiceResolver(String serviceType,ServiceRegistry registry,long scanDelay){
+            this.registry = registry;
+            this.scanDelay = scanDelay;
+            this.serviceType = serviceType;
+        }
 
         public ServiceResolver(ServiceRegistry registry,long scanDelay){
             this.registry = registry;
             this.scanDelay = scanDelay;
+            this.serviceType = null;
         }
 
         public void startDiscover(){
@@ -23,11 +31,13 @@
                 TimerTask scanNetworkTask = new TimerTask(){
                     @Override
                     public void run(){
-                        ServiceInfo dummy = new ServiceInfo("DummyService","_socket._udp","localhost",8080,"127.0.0.1");
-                        registry.addService(dummy);
+                        ServiceInfo info = new ServiceInfo("DummyService","_socket._udp.local","localhost",8080,"127.0.0.1");
+                        if (serviceType == null || info.getServiceType().equals(serviceType)){
+                            registry.addService(info);
+                            registry.removeService(info);
+                        }
 
-                        registry.removeService(dummy);
-                        //registry.addService()
+
                     }
                 };
                 scanNetworkTimer = new Timer("scanNetworkTimer");

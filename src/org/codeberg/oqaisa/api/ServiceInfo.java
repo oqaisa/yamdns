@@ -35,7 +35,6 @@ public class ServiceInfo {
     public String getIpv4Address(){
         return ipv4Address;
     }
-
     @Override
     public String toString(){
         return serviceName + "(" + serviceType + ")" + ":" + port;
